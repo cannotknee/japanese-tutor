@@ -1,18 +1,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import { createSession, transcribeAudio, submitTurn } from '../api';
+import { speakJapanese } from '../speech';
 import type { Turn, AppStatus } from '../types';
-
-function speakJapanese(text: string): Promise<void> {
-  return new Promise((resolve) => {
-    window.speechSynthesis.cancel();
-    const utterance = new SpeechSynthesisUtterance(text);
-    utterance.lang = 'ja-JP';
-    utterance.rate = 0.88;
-    utterance.onend = () => resolve();
-    utterance.onerror = () => resolve(); // non-fatal
-    window.speechSynthesis.speak(utterance);
-  });
-}
 
 export function useSession() {
   const [sessionId, setSessionId] = useState<string | null>(null);
@@ -53,7 +42,7 @@ export function useSession() {
         setTurns((prev) => [...prev, learnerTurn, tutorTurnWithFurigana]);
 
         setStatus('playing');
-        await speakJapanese(tutorTurn.transcript);
+        await speakJapanese(tutorTurn.transcript, { slow: correction.speak_slowly });
         setStatus('idle');
       } catch (err) {
         setError(err instanceof Error ? err.message : 'Something went wrong');

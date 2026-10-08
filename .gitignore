@@ -21,3 +21,10 @@ Thumbs.db
 # Logs
 *.log
 npm-debug.log*
+
+# Extracted textbook content (copyrighted — keep local)
+curriculum/
+Minna_no_Nihongo_*.pdf
+
+# SQLite database (sessions, turns, curriculum vectors)
+data/

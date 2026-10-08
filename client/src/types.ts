@@ -22,6 +22,10 @@ export interface Correction {
   tutor_reply_english: string;
   tutor_reply_furigana: FuriganaSegment[];
   corrected_text_english: string;
+  input_language?: 'japanese' | 'english' | 'mixed';
+  /** Plain-English answer when the learner asked about Japanese; "" otherwise. Shown, not spoken. */
+  explanation_english?: string;
+  speak_slowly?: boolean;
 }
 
 export interface Turn {

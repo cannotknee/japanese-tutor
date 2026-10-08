@@ -1,6 +1,7 @@
 import { Router } from 'express';
 import { correctSentence } from '../services/correction';
 import { getSession, addTurn } from '../sessionStore';
+import { getProfile } from '../profileStore';
 
 const router = Router();
 
@@ -21,7 +22,7 @@ router.post('/', async (req, res) => {
   console.log(`[/turns] Correcting: "${transcript.trim()}"`);
 
   try {
-    const correction = await correctSentence(transcript.trim(), session.turns);
+    const correction = await correctSentence(transcript.trim(), session.turns, getProfile().currentLesson);
 
     const learnerTurn = addTurn(sessionId, {
       role: 'learner',
@@ -32,6 +33,8 @@ router.post('/', async (req, res) => {
     const tutorTurn = addTurn(sessionId, {
       role: 'tutor',
       transcript: correction.tutor_reply,
+      furigana: correction.tutor_reply_furigana,
+      english: correction.tutor_reply_english,
     });
 
     console.log(`[/turns] Tutor reply: "${correction.tutor_reply}"`);

@@ -1,4 +1,3 @@
-import 'dotenv/config';
 
 export async function transcribeAudio(audioBuffer: Buffer, mimeType: string): Promise<string> {
   const baseMime = mimeType.split(';')[0].trim();
@@ -11,7 +10,7 @@ export async function transcribeAudio(audioBuffer: Buffer, mimeType: string): Pr
 
   const form = new FormData();
   form.append('file', new Blob([audioBuffer], { type: baseMime }), `audio.${ext}`);
-  form.append('model', 'whisper-1');
+  form.append('model', 'gpt-4o-mini-transcribe');
   form.append('response_format', 'text');
 
   const res = await fetch('https://api.openai.com/v1/audio/transcriptions', {
@@ -22,7 +21,7 @@ export async function transcribeAudio(audioBuffer: Buffer, mimeType: string): Pr
 
   if (!res.ok) {
     const detail = await res.text().catch(() => '');
-    throw new Error(`Whisper ${res.status}: ${detail}`);
+    throw new Error(`STT ${res.status}: ${detail}`);
   }
 
   const text = (await res.text()).trim();

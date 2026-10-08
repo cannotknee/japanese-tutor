@@ -10,7 +10,7 @@ interface Props {
 const PROCESSING_CONFIG: Record<Exclude<AppStatus, 'idle' | 'recording' | 'error'>, { label: string; sublabel: string }> = {
   transcribing: { label: '文字起こし中…', sublabel: 'Transcribing…' },
   correcting:   { label: '添削中…',       sublabel: 'Evaluating…' },
-  playing:      { label: '再生中…',        sublabel: 'Hana is speaking' },
+  playing:      { label: '再生中…',        sublabel: 'Yoshimi is speaking' },
 };
 
 export function VoiceButton({ status, onAudioReady }: Props) {

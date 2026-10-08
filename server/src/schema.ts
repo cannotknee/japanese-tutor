@@ -44,6 +44,9 @@ export const correctionSchema = {
     tutor_reply_english: { type: 'string' },
     tutor_reply_furigana: { type: 'array', items: furiganaSegment },
     corrected_text_english: { type: 'string' },
+    input_language: { type: 'string', enum: ['japanese', 'english', 'mixed'] },
+    explanation_english: { type: 'string' }, // answer to a question about Japanese; "" otherwise
+    speak_slowly: { type: 'boolean' }, // learner asked Yoshimi to slow down / repeat
   },
   required: [
     'learner_text',
@@ -51,6 +54,9 @@ export const correctionSchema = {
     'corrected_text',
     'corrected_text_furigana',
     'corrected_text_english',
+    'input_language',
+    'explanation_english',
+    'speak_slowly',
     'naturalness',
     'errors',
     'tutor_reply',
